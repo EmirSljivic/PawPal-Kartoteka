@@ -31,9 +31,11 @@ public class PawPalForm {
        );
        tabela.setModel(model);
        ucitajPse();
+
+       dodajPsaButton.addActionListener(e -> dodajPsa());
    }
 
-   public void ucitajPse(){
+   private void ucitajPse(){
        model.setRowCount(0);
        ArrayList<Pas> psi = pasDAO.dohvatiPse();
        for(Pas pas : psi){
@@ -45,6 +47,39 @@ public class PawPalForm {
                    pas.getVelicina()
            });
        }
+   }
+
+   private void dodajPsa(){
+       if(unosIme.getText().isBlank()){
+           JOptionPane.showMessageDialog(null, "Unesite ime psa!");
+           return;
+       }
+       if(unosDob.getText().isBlank()){
+           JOptionPane.showMessageDialog(null, "Unesite dob psa!");
+           return;
+       }
+       if(unosPasmina.getText().isBlank()){
+           JOptionPane.showMessageDialog(null, "Unesite pasminu psa!");
+           return;
+       }
+       String ime = unosIme.getText();
+       String dob = unosDob.getText();
+       String pasmina = unosPasmina.getText();
+       String status = comboStatus.getSelectedItem().toString();
+       String velicina = comboVelicina.getSelectedItem().toString();
+       int godine;
+       try {
+           godine = Integer.parseInt(dob);
+       } catch(NumberFormatException e){
+           JOptionPane.showMessageDialog(null, "Dob mora biti broj!");
+           return;
+       }
+       Pas pas = new Pas(ime, godine, pasmina, status, velicina);
+       pasDAO.dodajPsa(pas);
+       ucitajPse();
+       unosIme.setText("");
+       unosDob.setText("");
+       unosPasmina.setText("");
    }
 
     public JPanel getMainPanel(){
