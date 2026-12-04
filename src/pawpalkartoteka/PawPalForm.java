@@ -52,6 +52,8 @@ public class PawPalForm {
        });
 
        azurirajPsaButton.addActionListener(e -> azurirajPsa());
+
+       izbrisiPsaButton.addActionListener(e -> izbrisiPsa());
    }
 
 
@@ -136,6 +138,20 @@ public class PawPalForm {
        unosPasmina.setText("");
    }
 
+   private void izbrisiPsa(){
+       if(odabraniPas == null){
+           JOptionPane.showMessageDialog(null, "Morate odabrati psa iz tabele!");
+           return;
+       }
+       int potvrda =JOptionPane.showConfirmDialog(null, "Jeste li sigurni da želite izbrisati ovaj karton?", "Potvrda brisanja",JOptionPane.YES_NO_OPTION);
+       if(potvrda == JOptionPane.YES_OPTION){
+           pasDAO.izbrisiPsa(odabraniPas);
+           ucitajPse();
+           odabraniPas = null;
+       }
+       tabela.clearSelection();
+
+   }
 
 
     public JPanel getMainPanel(){
