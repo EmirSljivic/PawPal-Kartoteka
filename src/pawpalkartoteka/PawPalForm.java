@@ -1,11 +1,13 @@
 package pawpalkartoteka;
 
+//Biblioteke
 import javax.swing.*;
 import javax.swing.table.DefaultTableModel;
 import java.util.ArrayList;
 import javax.swing.JFileChooser;
 
 public class PawPalForm {
+    //Atributi klase
     private JPanel mainPanel;
     private JTable tabela;
     private JLabel labelIme;
@@ -23,6 +25,7 @@ public class PawPalForm {
     private JComboBox comboStatus;
     private JComboBox comboVelicina;
     private JButton exportButton;
+    //Objekti za rad s bazom podataka, exportom i dnevnikom aktivnosti
     private PasDAO pasDAO = new PasDAO();
     private DefaultTableModel model;
     private ArrayList<Pas> listaPasa = new ArrayList<>();
@@ -30,6 +33,8 @@ public class PawPalForm {
     private ExportService exportService = new ExportService();
     private LogService logService = new LogService();
 
+
+    //Konstruktor za inicijalizaciju forme i povezivanje GUI-ja
    public PawPalForm(){
        model = new DefaultTableModel(
                new String[]{"Ime", "Dob", "Pasmina", "Status", "Velicina"}, 0
@@ -37,6 +42,7 @@ public class PawPalForm {
        tabela.setModel(model);
        ucitajPse();
 
+       //Action listener za Dodaj psa dugme
        dodajPsaButton.addActionListener(e -> dodajPsa());
 
        tabela.getSelectionModel().addListSelectionListener(e ->{
@@ -54,18 +60,22 @@ public class PawPalForm {
            }
        });
 
+       //Action listener za Azuriraj psa dugme
        azurirajPsaButton.addActionListener(e -> azurirajPsa());
 
+       //Action listener za Izbrisi psa dugme
        izbrisiPsaButton.addActionListener(e -> izbrisiPsa());
 
+       //Action listener za Udomi psa dugme
        udomiPsaButton.addActionListener(e -> udomiPsa());
 
+       //Action listener za Export podataka dugme
        exportButton.addActionListener(e -> exportujPodatke());
    }
 
 
 
-
+   //Metod za ucitavanje pasa u tabelu
    private void ucitajPse(){
        model.setRowCount(0);
        listaPasa = pasDAO.dohvatiPse();
@@ -80,6 +90,7 @@ public class PawPalForm {
        }
    }
 
+   //Metod za dodavanje psa u bazu
    private void dodajPsa(){
        if(unosIme.getText().isBlank()){
            JOptionPane.showMessageDialog(null, "Unesite ime psa!");
@@ -114,6 +125,7 @@ public class PawPalForm {
        unosPasmina.setText("");
    }
 
+   //Metod za ažuriranje pasa u bazi
    private void azurirajPsa(){
        if(odabraniPas == null){
            JOptionPane.showMessageDialog(null, "Morate odabrati psa iz tabele!");
@@ -147,6 +159,7 @@ public class PawPalForm {
        unosPasmina.setText("");
    }
 
+   //Metod za brisanje psa iz baze
    private void izbrisiPsa(){
        if(odabraniPas == null){
            JOptionPane.showMessageDialog(null, "Morate odabrati psa iz tabele!");
@@ -163,6 +176,7 @@ public class PawPalForm {
 
    }
 
+   //Metod za udomljavanje psa
    public void udomiPsa(){
        if(odabraniPas == null){
            JOptionPane.showMessageDialog(null, "Morate odabrati psa iz tabele!");
@@ -179,6 +193,7 @@ public class PawPalForm {
 
    }
 
+   //Metod za exportovanje podataka u CSV datoteku
    public void exportujPodatke(){
        JFileChooser fileChooser = new JFileChooser();
        int rezultat = fileChooser.showSaveDialog(mainPanel);
@@ -193,7 +208,7 @@ public class PawPalForm {
        }
    }
 
-
+    //Metoda za dohvat glavnog panela
     public JPanel getMainPanel(){
         return mainPanel;
     }

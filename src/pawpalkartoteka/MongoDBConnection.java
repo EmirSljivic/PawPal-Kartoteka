@@ -1,9 +1,11 @@
 package pawpalkartoteka;
 
+//Biblioteke
 import com.mongodb.client.MongoClient;
 import com.mongodb.client.MongoClients;
 import com.mongodb.client.MongoDatabase;
 
+//Konekcija na bazu podataka
 public class MongoDBConnection {
 
     private static final String URI = "mongodb://localhost:27017";

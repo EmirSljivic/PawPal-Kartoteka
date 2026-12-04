@@ -1,4 +1,6 @@
 package pawpalkartoteka;
+
+//Biblioteke
 import com.mongodb.client.MongoCollection;
 import com.mongodb.client.MongoCursor;
 import com.mongodb.client.MongoDatabase;
@@ -10,15 +12,19 @@ import org.bson.conversions.Bson;
 
 public class PasDAO {
     private final MongoCollection<Document> collection;
+
+    //Konstruktor za povezivanje sa kolekcijom Psi u MongoDB bazi
     public PasDAO(){
         MongoDatabase db = MongoDBConnection.getDatabase();
         collection = db.getCollection("Psi");
     }
 
+    //Metod za dodavanje novog psa
     public void dodajPsa(Pas pas){
         collection.insertOne(pas.toDocument());
     }
 
+    //Metod za dohvatanje pasa iz baze
     public ArrayList<Pas> dohvatiPse(){
         ArrayList<Pas> lista = new ArrayList<>();
         MongoCursor<Document> cursor = collection.find().iterator();
@@ -38,6 +44,7 @@ public class PasDAO {
         return lista;
     }
 
+    //Metod za ažuriranje kartona psa
     public void azurirajPsa(Pas pas){
         Bson filter = Filters.eq("_id", pas.getId());
         Bson update = Updates.combine(
@@ -51,13 +58,16 @@ public class PasDAO {
 
     }
 
-public void izbrisiPsa(Pas pas){
+
+    //Metod za brisanje kartona psa
+    public void izbrisiPsa(Pas pas){
         Bson filter = Filters.eq("_id", pas.getId());
         collection.deleteOne(filter);
 }
 
 
-public void udomiPsa(Pas pas){
+    //Metod za udomljavanje psa
+    public void udomiPsa(Pas pas){
         Bson filter = Filters.eq("_id", pas.getId());
         Bson update = Updates.set("Status", "Udomljen");
         collection.updateOne(filter, update);

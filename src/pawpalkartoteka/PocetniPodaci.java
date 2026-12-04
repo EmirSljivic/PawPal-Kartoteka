@@ -1,8 +1,11 @@
 package pawpalkartoteka;
+
+//Biblioteke
 import java.util.ArrayList;
 
 public class PocetniPodaci {
 
+    //Metod za unos pocetnik podataka u bazu, ako je baza pri pokretanju programa prazna
     public static void ubaciPocetnePodatke(){
         PasDAO pasDAO = new PasDAO();
         ArrayList<Pas> psi = pasDAO.dohvatiPse();
