@@ -24,6 +24,8 @@ public class PawPalForm {
     private JButton exportButton;
     private PasDAO pasDAO = new PasDAO();
     private DefaultTableModel model;
+    private ArrayList<Pas> listaPasa = new ArrayList<>();
+    private Pas odabraniPas;
 
    public PawPalForm(){
        model = new DefaultTableModel(
@@ -33,12 +35,32 @@ public class PawPalForm {
        ucitajPse();
 
        dodajPsaButton.addActionListener(e -> dodajPsa());
+
+       tabela.getSelectionModel().addListSelectionListener(e ->{
+           if(!e.getValueIsAdjusting()){
+               int red = tabela.getSelectedRow();
+
+               if(red != -1){
+                   odabraniPas = listaPasa.get(red);
+                   unosIme.setText(odabraniPas.getIme());
+                   unosDob.setText(String.valueOf(odabraniPas.getDob()));
+                   unosPasmina.setText(odabraniPas.getPasmina());
+                   comboStatus.setSelectedItem(odabraniPas.getStatus());
+                   comboVelicina.setSelectedItem(odabraniPas.getVelicina());
+               }
+           }
+       });
+
+       azurirajPsaButton.addActionListener(e -> azurirajPsa());
    }
+
+
+
 
    private void ucitajPse(){
        model.setRowCount(0);
-       ArrayList<Pas> psi = pasDAO.dohvatiPse();
-       for(Pas pas : psi){
+       listaPasa = pasDAO.dohvatiPse();
+       for(Pas pas : listaPasa){
            model.addRow(new Object[]{
                    pas.getIme(),
                    pas.getDob(),
@@ -81,6 +103,40 @@ public class PawPalForm {
        unosDob.setText("");
        unosPasmina.setText("");
    }
+
+   private void azurirajPsa(){
+       if(odabraniPas == null){
+           JOptionPane.showMessageDialog(null, "Morate odabrati psa iz tabele!");
+           return;
+       }
+       String ime = unosIme.getText();
+       String dob = unosDob.getText();
+       String pasmina = unosPasmina.getText();
+       String status = comboStatus.getSelectedItem().toString();
+       String velicina = comboVelicina.getSelectedItem().toString();
+       int godine;
+       try {
+           godine = Integer.parseInt(dob);
+       } catch(NumberFormatException e){
+           JOptionPane.showMessageDialog(null, "Dob mora biti broj!");
+           return;
+       }
+
+       odabraniPas.setIme(ime);
+       odabraniPas.setDob(godine);
+       odabraniPas.setPasmina(pasmina);
+       odabraniPas.setStatus(status);
+       odabraniPas.setVelicina(velicina);
+       pasDAO.azurirajPsa(odabraniPas);
+       ucitajPse();
+       tabela.clearSelection();
+       odabraniPas = null;
+       unosIme.setText("");
+       unosDob.setText("");
+       unosPasmina.setText("");
+   }
+
+
 
     public JPanel getMainPanel(){
         return mainPanel;
