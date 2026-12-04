@@ -28,6 +28,7 @@ public class PawPalForm {
     private ArrayList<Pas> listaPasa = new ArrayList<>();
     private Pas odabraniPas;
     private ExportService exportService = new ExportService();
+    private LogService logService = new LogService();
 
    public PawPalForm(){
        model = new DefaultTableModel(
@@ -106,6 +107,7 @@ public class PawPalForm {
        }
        Pas pas = new Pas(ime, godine, pasmina, status, velicina);
        pasDAO.dodajPsa(pas);
+       logService.zapisiAktivnost("Dodan je  novi pas: " + pas.getIme());
        ucitajPse();
        unosIme.setText("");
        unosDob.setText("");
@@ -136,6 +138,7 @@ public class PawPalForm {
        odabraniPas.setStatus(status);
        odabraniPas.setVelicina(velicina);
        pasDAO.azurirajPsa(odabraniPas);
+       logService.zapisiAktivnost("Azuriran karton psa: " + odabraniPas.getIme());
        ucitajPse();
        tabela.clearSelection();
        odabraniPas = null;
@@ -152,6 +155,7 @@ public class PawPalForm {
        int potvrda =JOptionPane.showConfirmDialog(null, "Jeste li sigurni da želite izbrisati ovaj karton?", "Potvrda brisanja",JOptionPane.YES_NO_OPTION);
        if(potvrda == JOptionPane.YES_OPTION){
            pasDAO.izbrisiPsa(odabraniPas);
+           logService.zapisiAktivnost("Obrisan je karton psa: " + odabraniPas.getIme());
            ucitajPse();
            odabraniPas = null;
        }
@@ -167,6 +171,7 @@ public class PawPalForm {
        int potvrda = JOptionPane.showConfirmDialog(null, "Jeste li sigurni da želite udomiti ovog psa?", "Potvrda udomljavanja", JOptionPane.YES_NO_OPTION);
        if(potvrda == JOptionPane.YES_OPTION){
            pasDAO.udomiPsa(odabraniPas);
+           logService.zapisiAktivnost("Udomljen je pas: " + odabraniPas.getIme());
            ucitajPse();
            odabraniPas = null;
        }
