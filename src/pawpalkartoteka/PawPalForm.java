@@ -54,6 +54,8 @@ public class PawPalForm {
        azurirajPsaButton.addActionListener(e -> azurirajPsa());
 
        izbrisiPsaButton.addActionListener(e -> izbrisiPsa());
+
+       udomiPsaButton.addActionListener(e -> udomiPsa());
    }
 
 
@@ -146,6 +148,21 @@ public class PawPalForm {
        int potvrda =JOptionPane.showConfirmDialog(null, "Jeste li sigurni da želite izbrisati ovaj karton?", "Potvrda brisanja",JOptionPane.YES_NO_OPTION);
        if(potvrda == JOptionPane.YES_OPTION){
            pasDAO.izbrisiPsa(odabraniPas);
+           ucitajPse();
+           odabraniPas = null;
+       }
+       tabela.clearSelection();
+
+   }
+
+   public void udomiPsa(){
+       if(odabraniPas == null){
+           JOptionPane.showMessageDialog(null, "Morate odabrati psa iz tabele!");
+           return;
+       }
+       int potvrda = JOptionPane.showConfirmDialog(null, "Jeste li sigurni da želite udomiti ovog psa?", "Potvrda udomljavanja", JOptionPane.YES_NO_OPTION);
+       if(potvrda == JOptionPane.YES_OPTION){
+           pasDAO.udomiPsa(odabraniPas);
            ucitajPse();
            odabraniPas = null;
        }
