@@ -3,6 +3,7 @@ package pawpalkartoteka;
 import javax.swing.*;
 import javax.swing.table.DefaultTableModel;
 import java.util.ArrayList;
+import javax.swing.JFileChooser;
 
 public class PawPalForm {
     private JPanel mainPanel;
@@ -26,6 +27,7 @@ public class PawPalForm {
     private DefaultTableModel model;
     private ArrayList<Pas> listaPasa = new ArrayList<>();
     private Pas odabraniPas;
+    private ExportService exportService = new ExportService();
 
    public PawPalForm(){
        model = new DefaultTableModel(
@@ -56,6 +58,8 @@ public class PawPalForm {
        izbrisiPsaButton.addActionListener(e -> izbrisiPsa());
 
        udomiPsaButton.addActionListener(e -> udomiPsa());
+
+       exportButton.addActionListener(e -> exportujPodatke());
    }
 
 
@@ -168,6 +172,20 @@ public class PawPalForm {
        }
        tabela.clearSelection();
 
+   }
+
+   public void exportujPodatke(){
+       JFileChooser fileChooser = new JFileChooser();
+       int rezultat = fileChooser.showSaveDialog(mainPanel);
+       if(rezultat == JFileChooser.APPROVE_OPTION){
+           String putanja = fileChooser.getSelectedFile().getAbsolutePath();
+           if(!putanja.endsWith(".csv")){
+               putanja += ".csv";
+           }
+           exportService.exportujPse(listaPasa, putanja);
+           JOptionPane.showMessageDialog(mainPanel, "Podaci su uspješno exportovani!");
+
+       }
    }
 
 
